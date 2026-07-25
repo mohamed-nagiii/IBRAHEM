@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الحسابات الشاملة</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 10px;
+            direction: rtl;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        /* حساب الحاج في الأعلى */
+        .hajj-account {
+            background: #fff;
+            border: 2px solid #333;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .hajj-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            color: #2c3e50;
+        }
+        .hajj-details {
+            display: flex;
+            justify-content: space-around;
+            font-size: 16px;
+            font-weight: bold;
+            color: #27ae60;
+            align-items: center;
+        }
+
+        /* تنسيق خانة التاريخ القابلة للتعديل */
+        .editable-date {
+            font-size: 14px;
+            font-weight: bold;
+            color: #27ae60;
+            border: 1px dashed #ccc;
+            background: #f9f9f9;
+            padding: 3px 6px;
+            border-radius: 4px;
+            width: 70px;
+            text-align: center;
+        }
+        .editable-date:focus {
+            border-color: #3498db;
+            background: #fff;
+            outline: none;
+        }
+
+        /* كروت البنوك والبنود */
+        .bank-card {
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .bank-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .bank-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .total-balance {
+            font-size: 14px;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        /* أدوات التحكم والمتجاوبة للموبايل */
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .input-row {
+            display: flex;
+            gap: 8px;
+        }
+        input, select, button {
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input {
+            flex: 2;
+        }
+        select {
+            flex: 1;
+        }
+        button.record-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+        button.record-btn:hover {
+            background-color: #2980b9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 4px;
+            font-size: 13px;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .plus {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .minus {
+            color: #c0392b;
+            font-weight: bold;
+        }
+        
+        /* تنسيق خانة الكتابة المخصصة داخل الجدول */
+        .note-input {
+            width: 100%;
+            padding: 5px;
+            font-size: 12px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            box-sizing: border-box;
+            background: #fff;
+        }
+        .note-input:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            font-size: 11px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+        .no-ops {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- حساب الحاج محمد في المنتصف بالأعلى -->
+    <div class="hajj-account">
+        <div class="hajj-title">حساب الحج محمد</div>
+        <div class="hajj-details">
+            <span>الرصيد الكلي: <span id="hajj-total-display">0</span></span>
+            <span><input type="text" id="hajj-date-input" class="editable-date" value="23/7" onchange="saveHajjDate()"></span>
+        </div>
+    </div>
+
+    <!-- بند البيت -->
+    <div class="bank-card" id="item-home">
+        <div class="bank-header">
+            <div class="bank-name">البيت</div>
+            <div class="total-balance">الإجمالي: <span class="balance-value">600000</span></div>
+        </div>
+        <div class="controls">
+            <div class="input-row">
+                <input type="number" class="amount-input" placeholder="أدخل المبلغ">
+                <select class="operation-select">
+                    <option value="add">(+) إضافة</option>
+                    <option value="subtract">(-) خصم</option>
+                </select>
+            </div>
+            <button class="record-btn" onclick="addTransaction('item-home', 600000)">تسجيل العملية</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>م</th>
+                    <th>العملية</th>
+                    <th>التاريخ</th>
+                    <th>ملاحظات / بيان</th>
+                    <th>إجراء</th>
+                </tr>
+            </thead>
+            <tbody class="transactions-list">
+                <tr><td colspan="5" class="no-ops">لا توجد عمليات مسجلة بعد</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- بند مصطفى -->
+    <div class="bank-card" id="item-mostafa">
+        <div class="bank-header">
+            <div class="bank-name">مصطفى</div>
+            <div class="total-balance">الإجمالي: <span class="balance-value">400000</span></div>
+        </div>
+        <div class="controls">
+            <div class="input-row">
+                <input type="number" class="amount-input" placeholder="أدخل المبلغ">
+                <select class="operation-select">
+                    <option value="add">(+) إضافة</option>
+                    <option value="subtract">(-) خصم</option>
+                </select>
+            </div>
+            <button class="record-btn" onclick="addTransaction('item-mostafa', 400000)">تسجيل العملية</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>م</th>
+                    <th>العملية</th>
+                    <th>التاريخ</th>
+                    <th>ملاحظات / بيان</th>
+                    <th>إجراء</th>
+                </tr>
+            </thead>
+            <tbody class="transactions-list">
+                <tr><td colspan="5" class="no-ops">لا توجد عمليات مسجلة بعد</td></tr>
+            </tbody>
+        </table>
+    </div>
+     <!-- بنك مصر -->
+    <div class="bank-card" id="bank-masr">
+        <div class="bank-header">
+            <div class="bank-name">بنك مصر</div>
+            <div class="total-balance">الإجمالي: <span class="balance-value">525000</span></div>
+        </div>
+        <div class="controls">
+            <div class="input-row">
+                <input type="number" class="amount-input" placeholder="أدخل المبلغ">
+                <select class="operation-select">
+                    <option value="add">(+) إضافة</option>
+                    <option value="subtract">(-) خصم</option>
+                </select>
+            </div>
+            <button class="record-btn" onclick="addTransaction('bank-masr', 525000)">تسجيل العملية</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>م</th>
+                    <th>العملية</th>
+                    <th>التاريخ</th>
+                    <th>ملاحظات / بيان</th>
+                    <th>إجراء</th>
+                </tr>
+            </thead>
+            <tbody class="transactions-list">
+                <tr><td colspan="5" class="no-ops">لا توجد عمليات مسجلة بعد</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- بنك الأهلي -->
+    <div class="bank-card" id="bank-ahly">
+        <div class="bank-header">
+            <div class="bank-name">بنك أهلي</div>
+            <div class="total-balance">الإجمالي: <span class="balance-value">138000</span></div>
+        </div>
+        <div class="controls">
+            <div class="input-row">
+                <input type="number" class="amount-input" placeholder="أدخل المبلغ">
+                <select class="operation-select">
+                    <option value="add">(+) إضافة</option>
+                    <option value="subtract">(-) خصم</option>
+                </select>
+            </div>
+            <button class="record-btn" onclick="addTransaction('bank-ahly', 138000)">تسجيل العملية</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>م</th>
+                    <th>العملية</th>
+                    <th>التاريخ</th>
+                    <th>ملاحظات / بيان</th>
+                    <th>إجراء</th>
+                </tr>
+            </thead>
+            <tbody class="transactions-list">
+                <tr><td colspan="5" class="no-ops">لا توجد عمليات مسجلة بعد</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- بنك CIB -->
+    <div class="bank-card" id="bank-cib">
+        <div class="bank-header">
+            <div class="bank-name">بنك CIB</div>
+            <div class="total-balance">الإجمالي: <span class="balance-value">38475</span></div>
+        </div>
+        <div class="controls">
+            <div class="input-row">
+                <input type="number" class="amount-input" placeholder="أدخل المبلغ">
+                <select class="operation-select">
+                    <option value="add">(+) إضافة</option>
+                    <option value="subtract">(-) خصم</option>
+                </select>
+            </div>
+            <button class="record-btn" onclick="addTransaction('bank-cib', 38475)">تسجيل العملية</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>م</th>
+                    <th>العملية</th>
+                    <th>التاريخ</th>
+                    <th>ملاحظات / بيان</th>
+                    <th>إجراء</th>
+                </tr>
+            </thead>
+            <tbody class="transactions-list">
+                <tr><td colspan="5" class="no-ops">لا توجد عمليات مسجلة بعد</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        loadData();
+        loadHajjDate();
+    });
+
+    function addTransaction(id, baseBalance) {
+        const card = document.getElementById(id);
+        const inputField = card.querySelector('.amount-input');
+        const operationSelect = card.querySelector('.operation-select');
+        
+        let amount = parseFloat(inputField.value);
+        if (isNaN(amount) || amount <= 0) {
+            alert('الرجاء إدخال مبلغ صحيح');
+            return;
+        }
+
+        let type = operationSelect.value;
+        let sign = (type === 'add') ? '+' : '-';
+        
+        let now = new Date();
+        let currentDate = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+
+        let transactions = JSON.parse(localStorage.getItem(id + '_trans') || '[]');
+        // أضفنا حقل note فارغ مبدئياً لكل عملية جديدة
+        transactions.push({ amount, sign, dateStr: currentDate, note: '' });
+        localStorage.setItem(id + '_trans', JSON.stringify(transactions));
+
+        inputField.value = '';
+        renderCard(id, baseBalance);
+    }
+
+    // دالة لتحديث وحفظ الملاحظة تلقائياً أول ما تكتب فيها
+    function updateNote(id, index, baseBalance, value) {
+        let transactions = JSON.parse(localStorage.getItem(id + '_trans') || '[]');
+        if (transactions[index]) {
+            transactions[index].note = value;
+            localStorage.setItem(id + '_trans', JSON.stringify(transactions));
+        }
+    }
+
+    function deleteTransaction(id, index, baseBalance) {
+        let transactions = JSON.parse(localStorage.getItem(id + '_trans') || '[]');
+        transactions.splice(index, 1);
+        localStorage.setItem(id + '_trans', JSON.stringify(transactions));
+        renderCard(id, baseBalance);
+    }
+
+    function renderCard(id, baseBalance) {
+        const card = document.getElementById(id);
+        const balanceSpan = card.querySelector('.balance-value');
+        const tbody = card.querySelector('.transactions-list');
+
+        let transactions = JSON.parse(localStorage.getItem(id + '_trans') || '[]');
+        let currentBalance = baseBalance;
+        tbody.innerHTML = '';
+
+        if (transactions.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="no-ops">لا توجد عمليات مسجلة بعد</td></tr>';
+            balanceSpan.textContent = currentBalance;
+            updateHajjTotal();
+            return;
+        }
+
+        transactions.forEach((tx, index) => {
+            if (tx.sign === '+') {
+                currentBalance += tx.amount;
+            } else {
+                currentBalance -= tx.amount;
+            }
+
+            let row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td class="${tx.sign === '+' ? 'plus' : 'minus'}">${tx.sign} ${tx.amount}</td>
+                <td>${tx.dateStr}</td>
+                <td><input type="text" class="note-input" value="${tx.note || ''}" placeholder="اكتب هنا..." oninput="updateNote('${id}', ${index}, ${baseBalance}, this.value)"></td>
+                <td><button class="delete-btn" onclick="deleteTransaction('${id}', ${index}, ${baseBalance})">حذف</button></td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        balanceSpan.textContent = currentBalance;
+        updateHajjTotal();
+    }
+
+    function updateHajjTotal() {
+        let cardIds = ['item-home', 'item-mostafa', 'bank-masr', 'bank-ahly', 'bank-cib'];
+        let grandTotal = 0;
+
+        cardIds.forEach(id => {
+            const card = document.getElementById(id);
+            const balanceSpan = card.querySelector('.balance-value');
+            if (balanceSpan) {
+                grandTotal += parseFloat(balanceSpan.textContent) || 0;
+            }
+        });
+
+        document.getElementById('hajj-total-display').textContent = grandTotal;
+    }
+
+    function saveHajjDate() {
+        let newDate = document.getElementById('hajj-date-input').value;
+        localStorage.setItem('hajj_custom_date', newDate);
+    }
+     function loadHajjDate() {
+        let savedDate = localStorage.getItem('hajj_custom_date');
+        if (savedDate !== null) {
+            document.getElementById('hajj-date-input').value = savedDate;
+        }
+    }
+
+    function loadData() {
+        renderCard('item-home', 600000);
+        renderCard('item-mostafa', 400000);
+        renderCard('bank-masr', 525000);
+        renderCard('bank-ahly', 138000);
+        renderCard('bank-cib', 38475);
+    }
+</script>
+
+</body>
+</html>
