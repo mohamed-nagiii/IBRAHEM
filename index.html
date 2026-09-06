@@ -61,6 +61,24 @@
             outline: none;
         }
 
+        /* تنسيق الرصيد الأساسي القابل للتعديل داخل كارت البنك */
+        .balance-input {
+            font-size: 14px;
+            font-weight: bold;
+            color: #27ae60;
+            border: 1px dashed #27ae60;
+            background: #f9f9f9;
+            padding: 3px 6px;
+            border-radius: 4px;
+            width: 100px;
+            text-align: center;
+        }
+        .balance-input:focus {
+            border-color: #3498db;
+            background: #fff;
+            outline: none;
+        }
+
         /* كروت البنوك والبنود */
         .bank-card {
             background: #fff;
@@ -77,6 +95,8 @@
             border-bottom: 2px solid #3498db;
             padding-bottom: 10px;
             margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
         .bank-name {
             font-size: 16px;
@@ -87,6 +107,9 @@
             font-size: 14px;
             color: #27ae60;
             font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
         }
         
         /* أدوات التحكم والمتجاوبة للموبايل */
@@ -200,7 +223,10 @@
     <div class="bank-card" id="item-home">
         <div class="bank-header">
             <div class="bank-name">البيت</div>
-            <div class="total-balance">الإجمالي: <span class="balance-value">600000</span></div>
+            <div class="total-balance">
+                الأساسي: <input type="number" class="balance-input" value="600000" onchange="updateBaseBalance('item-home', this.value)">
+                | الحالي: <span class="current-card-total">0</span>
+            </div>
         </div>
         <div class="controls">
             <div class="input-row">
@@ -210,7 +236,7 @@
                     <option value="subtract">(-) خصم</option>
                 </select>
             </div>
-            <button class="record-btn" onclick="addTransaction('item-home', 600000)">تسجيل العملية</button>
+            <button class="record-btn" onclick="addTransaction('item-home')">تسجيل العملية</button>
         </div>
         <table>
             <thead>
@@ -232,7 +258,10 @@
     <div class="bank-card" id="item-mostafa">
         <div class="bank-header">
             <div class="bank-name">مصطفى</div>
-            <div class="total-balance">الإجمالي: <span class="balance-value">400000</span></div>
+            <div class="total-balance">
+                الأساسي: <input type="number" class="balance-input" value="400000" onchange="updateBaseBalance('item-mostafa', this.value)">
+                | الحالي: <span class="current-card-total">0</span>
+            </div>
         </div>
         <div class="controls">
             <div class="input-row">
@@ -242,7 +271,7 @@
                     <option value="subtract">(-) خصم</option>
                 </select>
             </div>
-            <button class="record-btn" onclick="addTransaction('item-mostafa', 400000)">تسجيل العملية</button>
+            <button class="record-btn" onclick="addTransaction('item-mostafa')">تسجيل العملية</button>
         </div>
         <table>
             <thead>
@@ -259,11 +288,15 @@
             </tbody>
         </table>
     </div>
-     <!-- بنك مصر -->
+
+    <!-- بنك مصر -->
     <div class="bank-card" id="bank-masr">
         <div class="bank-header">
             <div class="bank-name">بنك مصر</div>
-            <div class="total-balance">الإجمالي: <span class="balance-value">525000</span></div>
+            <div class="total-balance">
+                الأساسي: <input type="number" class="balance-input" value="525000" onchange="updateBaseBalance('bank-masr', this.value)">
+                | الحالي: <span class="current-card-total">0</span>
+            </div>
         </div>
         <div class="controls">
             <div class="input-row">
@@ -273,7 +306,7 @@
                     <option value="subtract">(-) خصم</option>
                 </select>
             </div>
-            <button class="record-btn" onclick="addTransaction('bank-masr', 525000)">تسجيل العملية</button>
+            <button class="record-btn" onclick="addTransaction('bank-masr')">تسجيل العملية</button>
         </div>
         <table>
             <thead>
@@ -295,7 +328,10 @@
     <div class="bank-card" id="bank-ahly">
         <div class="bank-header">
             <div class="bank-name">بنك أهلي</div>
-            <div class="total-balance">الإجمالي: <span class="balance-value">138000</span></div>
+            <div class="total-balance">
+                الأساسي: <input type="number" class="balance-input" value="138000" onchange="updateBaseBalance('bank-ahly', this.value)">
+                | الحالي: <span class="current-card-total">0</span>
+            </div>
         </div>
         <div class="controls">
             <div class="input-row">
@@ -305,7 +341,7 @@
                     <option value="subtract">(-) خصم</option>
                 </select>
             </div>
-            <button class="record-btn" onclick="addTransaction('bank-ahly', 138000)">تسجيل العملية</button>
+            <button class="record-btn" onclick="addTransaction('bank-ahly')">تسجيل العملية</button>
         </div>
         <table>
             <thead>
@@ -327,7 +363,10 @@
     <div class="bank-card" id="bank-cib">
         <div class="bank-header">
             <div class="bank-name">بنك CIB</div>
-            <div class="total-balance">الإجمالي: <span class="balance-value">38475</span></div>
+            <div class="total-balance">
+                الأساسي: <input type="number" class="balance-input" value="38475" onchange="updateBaseBalance('bank-cib', this.value)">
+                | الحالي: <span class="current-card-total">0</span>
+            </div>
         </div>
         <div class="controls">
             <div class="input-row">
@@ -337,7 +376,7 @@
                     <option value="subtract">(-) خصم</option>
                 </select>
             </div>
-            <button class="record-btn" onclick="addTransaction('bank-cib', 38475)">تسجيل العملية</button>
+            <button class="record-btn" onclick="addTransaction('bank-cib')">تسجيل العملية</button>
         </div>
         <table>
             <thead>
@@ -359,11 +398,42 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", () => {
+        loadBaseBalances();
         loadData();
         loadHajjDate();
     });
 
-    function addTransaction(id, baseBalance) {
+    function updateBaseBalance(id, value) {
+        let baseVal = parseFloat(value);
+        if (isNaN(baseVal)) baseVal = 0;
+        localStorage.setItem(id + '_base', baseVal);
+        renderCard(id);
+    }
+
+    function loadBaseBalances() {
+        const defaults = {
+            'item-home': 600000,
+            'item-mostafa': 400000,
+            'bank-masr': 525000,
+            'bank-ahly': 138000,
+            'bank-cib': 38475
+        };
+
+        for (let id in defaults) {
+            let saved = localStorage.getItem(id + '_base');
+            const card = document.getElementById(id);
+            if (card) {
+                const balanceInput = card.querySelector('.balance-input');
+                if (saved !== null) {
+                    balanceInput.value = saved;
+                } else {
+                    balanceInput.value = defaults[id];
+                }
+            }
+        }
+    }
+
+    function addTransaction(id) {
         const card = document.getElementById(id);
         const inputField = card.querySelector('.amount-input');
         const operationSelect = card.querySelector('.operation-select');
@@ -381,16 +451,14 @@
         let currentDate = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 
         let transactions = JSON.parse(localStorage.getItem(id + '_trans') || '[]');
-        // أضفنا حقل note فارغ مبدئياً لكل عملية جديدة
         transactions.push({ amount, sign, dateStr: currentDate, note: '' });
         localStorage.setItem(id + '_trans', JSON.stringify(transactions));
 
         inputField.value = '';
-        renderCard(id, baseBalance);
+        renderCard(id);
     }
 
-    // دالة لتحديث وحفظ الملاحظة تلقائياً أول ما تكتب فيها
-    function updateNote(id, index, baseBalance, value) {
+    function updateNote(id, index, value) {
         let transactions = JSON.parse(localStorage.getItem(id + '_trans') || '[]');
         if (transactions[index]) {
             transactions[index].note = value;
@@ -398,25 +466,27 @@
         }
     }
 
-    function deleteTransaction(id, index, baseBalance) {
+    function deleteTransaction(id, index) {
         let transactions = JSON.parse(localStorage.getItem(id + '_trans') || '[]');
         transactions.splice(index, 1);
         localStorage.setItem(id + '_trans', JSON.stringify(transactions));
-        renderCard(id, baseBalance);
+        renderCard(id);
     }
 
-    function renderCard(id, baseBalance) {
+    function renderCard(id) {
         const card = document.getElementById(id);
-        const balanceSpan = card.querySelector('.balance-value');
+        const balanceInput = card.querySelector('.balance-input');
+        const currentTotalSpan = card.querySelector('.current-card-total');
         const tbody = card.querySelector('.transactions-list');
 
+        let baseBalance = parseFloat(balanceInput.value) || 0;
         let transactions = JSON.parse(localStorage.getItem(id + '_trans') || '[]');
         let currentBalance = baseBalance;
         tbody.innerHTML = '';
 
         if (transactions.length === 0) {
             tbody.innerHTML = '<tr><td colspan="5" class="no-ops">لا توجد عمليات مسجلة بعد</td></tr>';
-            balanceSpan.textContent = currentBalance;
+            currentTotalSpan.textContent = currentBalance;
             updateHajjTotal();
             return;
         }
@@ -433,13 +503,13 @@
                 <td>${index + 1}</td>
                 <td class="${tx.sign === '+' ? 'plus' : 'minus'}">${tx.sign} ${tx.amount}</td>
                 <td>${tx.dateStr}</td>
-                <td><input type="text" class="note-input" value="${tx.note || ''}" placeholder="اكتب هنا..." oninput="updateNote('${id}', ${index}, ${baseBalance}, this.value)"></td>
-                <td><button class="delete-btn" onclick="deleteTransaction('${id}', ${index}, ${baseBalance})">حذف</button></td>
+                <td><input type="text" class="note-input" value="${tx.note || ''}" placeholder="اكتب هنا..." oninput="updateNote('${id}', ${index}, this.value)"></td>
+                <td><button class="delete-btn" onclick="deleteTransaction('${id}', ${index})">حذف</button></td>
             `;
             tbody.appendChild(row);
         });
 
-        balanceSpan.textContent = currentBalance;
+        currentTotalSpan.textContent = currentBalance;
         updateHajjTotal();
     }
 
@@ -449,9 +519,16 @@
 
         cardIds.forEach(id => {
             const card = document.getElementById(id);
-            const balanceSpan = card.querySelector('.balance-value');
-            if (balanceSpan) {
-                grandTotal += parseFloat(balanceSpan.textContent) || 0;
+            const balanceInput = card.querySelector('.balance-input');
+            if (balanceInput) {
+                let base = parseFloat(balanceInput.value) || 0;
+                let transactions = JSON.parse(localStorage.getItem(id + '_trans') || '[]');
+                let cardTotal = base;
+                transactions.forEach(tx => {
+                    if (tx.sign === '+') cardTotal += tx.amount;
+                    else cardTotal -= tx.amount;
+                });
+                grandTotal += cardTotal;
             }
         });
 
@@ -462,7 +539,8 @@
         let newDate = document.getElementById('hajj-date-input').value;
         localStorage.setItem('hajj_custom_date', newDate);
     }
-     function loadHajjDate() {
+
+    function loadHajjDate() {
         let savedDate = localStorage.getItem('hajj_custom_date');
         if (savedDate !== null) {
             document.getElementById('hajj-date-input').value = savedDate;
@@ -470,11 +548,11 @@
     }
 
     function loadData() {
-        renderCard('item-home', 600000);
-        renderCard('item-mostafa', 400000);
-        renderCard('bank-masr', 525000);
-        renderCard('bank-ahly', 138000);
-        renderCard('bank-cib', 38475);
+        renderCard('item-home');
+        renderCard('item-mostafa');
+        renderCard('bank-masr');
+        renderCard('bank-ahly');
+        renderCard('bank-cib');
     }
 </script>
 
